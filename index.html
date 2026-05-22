@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lists &amp; Arrays – Year 10 Pre-learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radio inputs ── */
+input[type="radio"]{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ option labels ── */
+label.opt{
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover{ background:#e3f2fd; border-color:#007BA6; }
+
+/* ── word-chip / fill-in-the-gap labels ── */
+label.word-chip{
+  display:inline-block; font-family:'Courier New',Courier,monospace;
+  font-size:13pt; font-weight:700; padding:8px 18px; border:2px solid #d0d0d0;
+  border-radius:6px; background:#ffffff; color:#333333; cursor:pointer;
+  margin:4px 6px 4px 0; line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.word-chip:hover{ background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb{ display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+     padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad{ background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct{ display:none; }
+
+/* ════ Q1 MCQ — What is a list ════ */
+#q1_a:checked ~ .qbox1 label.opt,
+#q1_b:checked ~ .qbox1 label.opt,
+#q1_c:checked ~ .qbox1 label.opt,
+#q1_d:checked ~ .qbox1 label.opt{ pointer-events:none; cursor:default; }
+
+#q1_c:checked ~ .qbox1 label[for="q1_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .qbox1 .fb1-ok{ display:block; }
+
+#q1_a:checked ~ .qbox1 label[for="q1_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .qbox1 label[for="q1_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .qbox1 .fb1-bad{ display:block; }
+
+#q1_b:checked ~ .qbox1 label[for="q1_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_b:checked ~ .qbox1 label[for="q1_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .qbox1 .fb1-bad2{ display:block; }
+
+#q1_d:checked ~ .qbox1 label[for="q1_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .qbox1 label[for="q1_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .qbox1 .fb1-bad3{ display:block; }
+
+/* ════ Q2 FITG — Index of item ════ */
+#q2_a:checked ~ .qbox2 label.word-chip,
+#q2_b:checked ~ .qbox2 label.word-chip,
+#q2_c:checked ~ .qbox2 label.word-chip,
+#q2_d:checked ~ .qbox2 label.word-chip{ pointer-events:none; cursor:default; }
+
+#q2_b:checked ~ .qbox2 label[for="q2_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_b:checked ~ .qbox2 .fb2-ok{ display:block; }
+#q2_b:checked ~ .qbox2 .reveal-correct{ display:block; }
+
+#q2_a:checked ~ .qbox2 label[for="q2_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_a:checked ~ .qbox2 label[for="q2_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_a:checked ~ .qbox2 .fb2-bad{ display:block; }
+
+#q2_c:checked ~ .qbox2 label[for="q2_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_c:checked ~ .qbox2 label[for="q2_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_c:checked ~ .qbox2 .fb2-bad2{ display:block; }
+
+#q2_d:checked ~ .qbox2 label[for="q2_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_d:checked ~ .qbox2 label[for="q2_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_d:checked ~ .qbox2 .fb2-bad3{ display:block; }
+
+/* ════ Q3 MCQ — Indexing ════ */
+#q3_a:checked ~ .qbox3 label.opt,
+#q3_b:checked ~ .qbox3 label.opt,
+#q3_c:checked ~ .qbox3 label.opt,
+#q3_d:checked ~ .qbox3 label.opt{ pointer-events:none; cursor:default; }
+
+#q3_b:checked ~ .qbox3 label[for="q3_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_b:checked ~ .qbox3 .fb3-ok{ display:block; }
+
+#q3_a:checked ~ .qbox3 label[for="q3_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_a:checked ~ .qbox3 label[for="q3_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_a:checked ~ .qbox3 .fb3-bad{ display:block; }
+
+#q3_c:checked ~ .qbox3 label[for="q3_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_c:checked ~ .qbox3 label[for="q3_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_c:checked ~ .qbox3 .fb3-bad2{ display:block; }
+
+#q3_d:checked ~ .qbox3 label[for="q3_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_d:checked ~ .qbox3 label[for="q3_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_d:checked ~ .qbox3 .fb3-bad3{ display:block; }
+
+/* ════ Q4 FITG — len() ════ */
+#q4_a:checked ~ .qbox4 label.word-chip,
+#q4_b:checked ~ .qbox4 label.word-chip,
+#q4_c:checked ~ .qbox4 label.word-chip,
+#q4_d:checked ~ .qbox4 label.word-chip{ pointer-events:none; cursor:default; }
+
+#q4_c:checked ~ .qbox4 label[for="q4_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_c:checked ~ .qbox4 .fb4-ok{ display:block; }
+#q4_c:checked ~ .qbox4 .reveal-correct{ display:block; }
+
+#q4_a:checked ~ .qbox4 label[for="q4_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_a:checked ~ .qbox4 label[for="q4_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_a:checked ~ .qbox4 .fb4-bad{ display:block; }
+
+#q4_b:checked ~ .qbox4 label[for="q4_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_b:checked ~ .qbox4 label[for="q4_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_b:checked ~ .qbox4 .fb4-bad2{ display:block; }
+
+#q4_d:checked ~ .qbox4 label[for="q4_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_d:checked ~ .qbox4 label[for="q4_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_d:checked ~ .qbox4 .fb4-bad3{ display:block; }
+
+/* ════ Q5 MCQ — Arrays vs Lists ════ */
+#q5_a:checked ~ .qbox5 label.opt,
+#q5_b:checked ~ .qbox5 label.opt,
+#q5_c:checked ~ .qbox5 label.opt,
+#q5_d:checked ~ .qbox5 label.opt{ pointer-events:none; cursor:default; }
+
+#q5_a:checked ~ .qbox5 label[for="q5_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_a:checked ~ .qbox5 .fb5-ok{ display:block; }
+
+#q5_b:checked ~ .qbox5 label[for="q5_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_b:checked ~ .qbox5 label[for="q5_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_b:checked ~ .qbox5 .fb5-bad{ display:block; }
+
+#q5_c:checked ~ .qbox5 label[for="q5_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_c:checked ~ .qbox5 label[for="q5_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_c:checked ~ .qbox5 .fb5-bad2{ display:block; }
+
+#q5_d:checked ~ .qbox5 label[for="q5_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_d:checked ~ .qbox5 label[for="q5_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_d:checked ~ .qbox5 .fb5-bad3{ display:block; }
+
+/* ════ Q6 FITG — append / negative index ════ */
+#q6_a:checked ~ .qbox6 label.word-chip,
+#q6_b:checked ~ .qbox6 label.word-chip,
+#q6_c:checked ~ .qbox6 label.word-chip,
+#q6_d:checked ~ .qbox6 label.word-chip{ pointer-events:none; cursor:default; }
+
+#q6_d:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_d:checked ~ .qbox6 .fb6-ok{ display:block; }
+#q6_d:checked ~ .qbox6 .reveal-correct{ display:block; }
+
+#q6_a:checked ~ .qbox6 label[for="q6_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_a:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_a:checked ~ .qbox6 .fb6-bad{ display:block; }
+
+#q6_b:checked ~ .qbox6 label[for="q6_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_b:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_b:checked ~ .qbox6 .fb6-bad2{ display:block; }
+
+#q6_c:checked ~ .qbox6 label[for="q6_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_c:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_c:checked ~ .qbox6 .fb6-bad3{ display:block; }
+
+/* ════ Q7 MCQ — len() output ════ */
+#q7_a:checked ~ .qbox7 label.opt,
+#q7_b:checked ~ .qbox7 label.opt,
+#q7_c:checked ~ .qbox7 label.opt,
+#q7_d:checked ~ .qbox7 label.opt{ pointer-events:none; cursor:default; }
+
+#q7_c:checked ~ .qbox7 label[for="q7_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_c:checked ~ .qbox7 .fb7-ok{ display:block; }
+
+#q7_a:checked ~ .qbox7 label[for="q7_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_a:checked ~ .qbox7 label[for="q7_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_a:checked ~ .qbox7 .fb7-bad{ display:block; }
+
+#q7_b:checked ~ .qbox7 label[for="q7_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_b:checked ~ .qbox7 label[for="q7_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_b:checked ~ .qbox7 .fb7-bad2{ display:block; }
+
+#q7_d:checked ~ .qbox7 label[for="q7_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_d:checked ~ .qbox7 label[for="q7_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_d:checked ~ .qbox7 .fb7-bad3{ display:block; }
+
+/* ════ Q8 FITG — last index ════ */
+#q8_a:checked ~ .qbox8 label.word-chip,
+#q8_b:checked ~ .qbox8 label.word-chip,
+#q8_c:checked ~ .qbox8 label.word-chip,
+#q8_d:checked ~ .qbox8 label.word-chip{ pointer-events:none; cursor:default; }
+
+#q8_b:checked ~ .qbox8 label[for="q8_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_b:checked ~ .qbox8 .fb8-ok{ display:block; }
+#q8_b:checked ~ .qbox8 .reveal-correct{ display:block; }
+
+#q8_a:checked ~ .qbox8 label[for="q8_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_a:checked ~ .qbox8 label[for="q8_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_a:checked ~ .qbox8 .fb8-bad{ display:block; }
+
+#q8_c:checked ~ .qbox8 label[for="q8_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_c:checked ~ .qbox8 label[for="q8_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_c:checked ~ .qbox8 .fb8-bad2{ display:block; }
+
+#q8_d:checked ~ .qbox8 label[for="q8_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_d:checked ~ .qbox8 label[for="q8_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_d:checked ~ .qbox8 .fb8-bad3{ display:block; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+  <!-- ═══════════ TITLE BANNER ═══════════ -->
+  <div style="background:#007BA6;padding:32px 40px 28px;">
+    <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">Lists &amp; Arrays as Data Structures</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Pre-learning &nbsp;|&nbsp; Year 10 Computer Science</div>
+    <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 60 minutes</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 4 topics</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 8 interactive questions</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ CONTENTS ═══════════ -->
+  <div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>What is a List?</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>Indexing Items</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Lists vs Arrays</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>The <code style="font-family:'Courier New',monospace;">len()</code> Function</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+    </div>
+  </div>
+
+  <div style="padding:40px 40px 0;">
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 1 — WHAT IS A LIST?
+═══════════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">What is a List?</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~12 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">A <strong style="color:#C62828;">list</strong> is a data structure that lets you store <strong>multiple values in a single variable</strong>. Instead of creating a separate variable for every item, you group them all together in one place.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">In Python, you create a list using <strong>square brackets</strong> <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">[ ]</code>, with items separated by commas.</p>
+  </div>
+
+  <!-- Analogy -->
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Think of it this way</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">A list is like a <strong>numbered shelf</strong> in a supermarket. Each slot on the shelf holds one item, and you can refer to any item by its position number. The shelf keeps everything organised in one place rather than scattered around the store.</p>
+  </div>
+
+  <!-- Code example: without vs with a list -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;">Without a list vs With a list</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">&#10007; Without a list</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">name1</span> <span style="color:#89dceb;">=</span> <span style="color:#a6e3a1;">"Alice"</span>
+<span style="color:#cdd6f4;">name2</span> <span style="color:#89dceb;">=</span> <span style="color:#a6e3a1;">"Bob"</span>
+<span style="color:#cdd6f4;">name3</span> <span style="color:#89dceb;">=</span> <span style="color:#a6e3a1;">"Charlie"</span>
+<span style="color:#6c7086;"># 3 separate variables!</span></code>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#388e3c;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">&#10003; With a list</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">names</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"Alice"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Bob"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Charlie"</span><span style="color:#fab387;">]</span>
+<span style="color:#6c7086;"># 1 list — much neater!</span></code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key facts grid -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Key facts about lists</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Created with</div>
+        <div style="font-family:'Courier New',monospace;font-size:14pt;font-weight:700;color:#333333;">my_list = [1, 2, 3]</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Can store</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Integers, strings, floats — even mixed types</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Ordered?</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Yes — items stay in the order you put them in</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Mutable?</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Yes — you can add, remove, or change items</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worked example -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Worked example — creating and printing a list</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:14px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;"># Create a list of scores</span>
+<span style="color:#cdd6f4;">scores</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">85</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">92</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">78</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">95</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">61</span><span style="color:#fab387;">]</span>
+
+<span style="color:#6c7086;"># Print the whole list</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(scores)</span>
+
+<span style="color:#6c7086;"># Output:</span>
+<span style="color:#6c7086;"># [85, 92, 78, 95, 61]</span></code>
+    </div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Printing the list variable shows <strong>all</strong> the items inside the square brackets. Later you will learn how to access individual items using an <strong>index</strong>.</p>
+  </div>
+
+  <!-- Q1 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which of the following correctly creates a Python list called <code style="font-family:'Courier New',monospace;">fruits</code> containing three items?</div>
+
+    <input type="radio" id="q1_a" name="q1">
+    <input type="radio" id="q1_b" name="q1">
+    <input type="radio" id="q1_c" name="q1">
+    <input type="radio" id="q1_d" name="q1">
+    <div class="qbox1">
+      <label for="q1_a" class="opt"><code style="font-family:'Courier New',monospace;">fruits = ("apple", "banana", "cherry")</code></label>
+      <label for="q1_b" class="opt"><code style="font-family:'Courier New',monospace;">fruits = "apple", "banana", "cherry"</code></label>
+      <label for="q1_c" class="opt"><code style="font-family:'Courier New',monospace;">fruits = ["apple", "banana", "cherry"]</code></label>
+      <label for="q1_d" class="opt"><code style="font-family:'Courier New',monospace;">fruits = {apple, banana, cherry}</code></label>
+
+      <div class="fb fb-ok fb1-ok">&#10003; Correct! Lists in Python use <strong>square brackets</strong> <code style="font-family:'Courier New',monospace;">[ ]</code> and items are separated by commas. Strings inside the list need quotation marks.</div>
+      <div class="fb fb-bad fb1-bad">&#10007; Those are round brackets <code style="font-family:'Courier New',monospace;">( )</code>, which create a <strong>tuple</strong> — not a list. Lists use <strong>square brackets</strong> <code style="font-family:'Courier New',monospace;">[ ]</code>.</div>
+      <div class="fb fb-bad fb1-bad2">&#10007; Without any brackets, Python sees this as a <strong>tuple</strong> created by the commas — not a list. You need <code style="font-family:'Courier New',monospace;">[ ]</code> to make a list.</div>
+      <div class="fb fb-bad fb1-bad3">&#10007; Curly braces <code style="font-family:'Courier New',monospace;">{ }</code> create a <strong>set</strong> or a <strong>dictionary</strong> in Python, not a list. Also, string items need quotation marks. Use <code style="font-family:'Courier New',monospace;">[ ]</code> for lists.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 2 — INDEXING ITEMS IN A LIST
+═══════════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Indexing Items in a List</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~15 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Each item in a list has a position number called an <strong style="color:#C62828;">index</strong>. You use the index inside square brackets after the list name to access a specific item.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;"><strong>Important:</strong> Python counting starts at <strong style="color:#C62828;">0</strong>, not 1. The first item is always at index 0.</p>
+  </div>
+
+  <!-- Index diagram -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;">Visual index diagram</div>
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#555;margin-bottom:8px;">List: <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">colours = ["red", "green", "blue", "yellow", "purple"]</code></div>
+    <!-- Index row -->
+    <div style="display:flex;gap:0;margin-bottom:4px;">
+      <div style="width:20px;flex-shrink:0;"></div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;">
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#007BA6;text-align:center;padding:4px 0;">index 0</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#007BA6;text-align:center;padding:4px 0;">index 1</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#007BA6;text-align:center;padding:4px 0;">index 2</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#007BA6;text-align:center;padding:4px 0;">index 3</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#007BA6;text-align:center;padding:4px 0;">index 4</div>
+      </div>
+    </div>
+    <!-- Item boxes -->
+    <div style="display:flex;gap:0;margin-bottom:4px;">
+      <div style="width:20px;flex-shrink:0;"></div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;">
+        <div style="background:#1e1e2e;border-radius:6px;padding:10px 6px;text-align:center;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#a6e3a1;">"red"</code></div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:10px 6px;text-align:center;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#a6e3a1;">"green"</code></div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:10px 6px;text-align:center;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#a6e3a1;">"blue"</code></div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:10px 6px;text-align:center;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#a6e3a1;">"yellow"</code></div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:10px 6px;text-align:center;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#a6e3a1;">"purple"</code></div>
+      </div>
+    </div>
+    <!-- Negative index row -->
+    <div style="display:flex;gap:0;margin-bottom:10px;">
+      <div style="width:20px;flex-shrink:0;"></div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;">
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#C62828;text-align:center;padding:4px 0;">index -5</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#C62828;text-align:center;padding:4px 0;">index -4</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#C62828;text-align:center;padding:4px 0;">index -3</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#C62828;text-align:center;padding:4px 0;">index -2</div>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;font-weight:700;color:#C62828;text-align:center;padding:4px 0;">index -1</div>
+      </div>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-top:4px;"><strong style="color:#007BA6;">Positive indices</strong> count from the front (starting at 0). <strong style="color:#C62828;">Negative indices</strong> count from the back (−1 is always the last item).</div>
+  </div>
+
+  <!-- Indexing code examples -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Accessing items using an index</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">colours</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"red"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"green"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"blue"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"yellow"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"purple"</span><span style="color:#fab387;">]</span>
+
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours[</span><span style="color:#b5cea8;">0</span><span style="color:#cdd6f4;">])</span>   <span style="color:#6c7086;"># red      (first item)</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours[</span><span style="color:#b5cea8;">2</span><span style="color:#cdd6f4;">])</span>   <span style="color:#6c7086;"># blue     (third item)</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours[</span><span style="color:#b5cea8;">4</span><span style="color:#cdd6f4;">])</span>   <span style="color:#6c7086;"># purple   (last item)</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours[</span><span style="color:#C62828;">-1</span><span style="color:#cdd6f4;">])</span>  <span style="color:#6c7086;"># purple   (last item using negative index)</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours[</span><span style="color:#C62828;">-2</span><span style="color:#cdd6f4;">])</span>  <span style="color:#6c7086;"># yellow   (second to last)</span></code>
+    </div>
+  </div>
+
+  <!-- Changing an item -->
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128221; Changing an item using its index</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0 0 10px;">You can update a specific item in a list by assigning a new value to its index position:</p>
+    <div style="background:#1e1e2e;border-radius:6px;padding:12px 16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">colours[</span><span style="color:#b5cea8;">1</span><span style="color:#cdd6f4;">]</span> <span style="color:#89dceb;">=</span> <span style="color:#a6e3a1;">"orange"</span>  <span style="color:#6c7086;"># replaces "green" with "orange"</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(colours)</span>
+<span style="color:#6c7086;"># ["red", "orange", "blue", "yellow", "purple"]</span></code>
+    </div>
+  </div>
+
+  <!-- Q2 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">What value will be printed by the code below?</div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">animals</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"cat"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"dog"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"fish"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"rabbit"</span><span style="color:#fab387;">]</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(animals[</span><span style="color:#b5cea8;">2</span><span style="color:#cdd6f4;">])</span>
+
+<span style="color:#6c7086;"># Output: </span><span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></code>
+    </div>
+
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct output:</div>
+
+    <input type="radio" id="q2_a" name="q2">
+    <input type="radio" id="q2_b" name="q2">
+    <input type="radio" id="q2_c" name="q2">
+    <input type="radio" id="q2_d" name="q2">
+    <div class="qbox2">
+      <label for="q2_a" class="word-chip">dog</label>
+      <label for="q2_b" class="word-chip">fish</label>
+      <label for="q2_c" class="word-chip">cat</label>
+      <label for="q2_d" class="word-chip">rabbit</label>
+
+      <div class="fb fb-ok fb2-ok">
+        &#10003; Correct! Index 2 refers to the <strong>third</strong> item because Python starts counting at 0. So: index 0 = "cat", index 1 = "dog", index 2 = "fish".
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(animals[</span><span style="color:#b5cea8;">2</span><span style="color:#cdd6f4;">])</span>  <span style="color:#6c7086;"># fish</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb2-bad">&#10007; "dog" is at index 1, not index 2. Remember — Python starts at 0: index 0 = "cat", index 1 = "dog", index 2 = "fish".</div>
+      <div class="fb fb-bad fb2-bad2">&#10007; "cat" is at index 0 — the very first position. Index 2 is the <em>third</em> item, which is "fish".</div>
+      <div class="fb fb-bad fb2-bad3">&#10007; "rabbit" is at index 3 — the fourth and last item. Index 2 lands on "fish". Count carefully: 0=cat, 1=dog, 2=fish, 3=rabbit.</div>
+    </div>
+  </div>
+
+  <!-- Q3 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A list <code style="font-family:'Courier New',monospace;">days = ["Mon", "Tue", "Wed", "Thu", "Fri"]</code> has 5 items. What is the index of the <strong>last item</strong> <code style="font-family:'Courier New',monospace;">"Fri"</code>?</div>
+
+    <input type="radio" id="q3_a" name="q3">
+    <input type="radio" id="q3_b" name="q3">
+    <input type="radio" id="q3_c" name="q3">
+    <input type="radio" id="q3_d" name="q3">
+    <div class="qbox3">
+      <label for="q3_a" class="opt">5 — because there are 5 items in the list</label>
+      <label for="q3_b" class="opt">4 — because indexing starts at 0, so the last index is always length − 1</label>
+      <label for="q3_c" class="opt">1 — because "Fri" is the first day of the weekend</label>
+      <label for="q3_d" class="opt">0 — because Python always uses 0 for the last item</label>
+
+      <div class="fb fb-ok fb3-ok">&#10003; Correct! With 5 items and zero-based indexing, the valid indices are 0, 1, 2, 3, 4. The last index is always <strong>length − 1</strong>, so 5 − 1 = 4. You can also use <code style="font-family:'Courier New',monospace;">days[-1]</code> to get the last item.</div>
+      <div class="fb fb-bad fb3-bad">&#10007; There is no index 5 in this list! With 5 items (indices 0–4), trying to use <code style="font-family:'Courier New',monospace;">days[5]</code> would cause an <code style="font-family:'Courier New',monospace;">IndexError</code>. The last valid index is 4.</div>
+      <div class="fb fb-bad fb3-bad2">&#10007; Index 1 would give you "Tue" — the second item. The answer to "which index" is about the item's <em>position</em> in the list (starting from 0), not about what the word means.</div>
+      <div class="fb fb-bad fb3-bad3">&#10007; Index 0 is the <em>first</em> item ("Mon"), not the last. The last index in a list of 5 items is 4.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 3 — LISTS vs ARRAYS
+═══════════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Lists vs Arrays</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~15 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Both lists and arrays are used to store collections of items — but they have important differences. In your GCSE exam you need to know both concepts.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Python's built-in <strong style="color:#C62828;">list</strong> is the most flexible — it can hold different data types and can grow or shrink. A traditional <strong style="color:#C62828;">array</strong> is a fixed-size structure where all items must be the same data type.</p>
+  </div>
+
+  <!-- Comparison table -->
+  <div style="overflow-x:auto;margin:14px 0;">
+    <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+      <thead><tr>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Feature</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Python List</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Array (general concept)</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;color:#007BA6;">Data types</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">Can mix types — e.g. <code style="font-family:'Courier New',monospace;">[1, "hi", 3.5]</code></td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">All items must be the <strong>same type</strong></td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;font-weight:700;color:#007BA6;">Size</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><strong>Dynamic</strong> — can grow or shrink</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><strong>Fixed</strong> — size is set when created</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;color:#007BA6;">Indexing</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">Zero-based (<code style="font-family:'Courier New',monospace;">list[0]</code>)</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">Zero-based (<code style="font-family:'Courier New',monospace;">array[0]</code>)</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;font-weight:700;color:#007BA6;">Adding items</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Use <code style="font-family:'Courier New',monospace;">.append()</code>, <code style="font-family:'Courier New',monospace;">.insert()</code> etc.</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Not possible — size is fixed</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;color:#007BA6;">Memory</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">Slightly more overhead</td>
+          <td style="padding:9px 14px;border:1px solid #d0d0d0;">More memory-efficient for large data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Append example -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Common list methods — adding and removing items</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">scores</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">10</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">20</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">30</span><span style="color:#fab387;">]</span>
+
+<span style="color:#cdd6f4;">scores</span><span style="color:#89dceb;">.</span><span style="color:#89b4fa;">append</span><span style="color:#cdd6f4;">(</span><span style="color:#b5cea8;">40</span><span style="color:#cdd6f4;">)</span>     <span style="color:#6c7086;"># adds 40 to the end → [10, 20, 30, 40]</span>
+<span style="color:#cdd6f4;">scores</span><span style="color:#89dceb;">.</span><span style="color:#89b4fa;">insert</span><span style="color:#cdd6f4;">(</span><span style="color:#b5cea8;">1</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">15</span><span style="color:#cdd6f4;">)</span>   <span style="color:#6c7086;"># inserts 15 at index 1 → [10, 15, 20, 30, 40]</span>
+<span style="color:#cdd6f4;">scores</span><span style="color:#89dceb;">.</span><span style="color:#89b4fa;">remove</span><span style="color:#cdd6f4;">(</span><span style="color:#b5cea8;">20</span><span style="color:#cdd6f4;">)</span>    <span style="color:#6c7086;"># removes first 20 found → [10, 15, 30, 40]</span>
+<span style="color:#cdd6f4;">scores</span><span style="color:#89dceb;">.</span><span style="color:#89b4fa;">pop</span><span style="color:#cdd6f4;">()</span>          <span style="color:#6c7086;"># removes last item → [10, 15, 30]</span></code>
+    </div>
+  </div>
+
+  <!-- Note on arrays in Python -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#00796B;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Arrays in Python</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#1b5e20;line-height:1.6;margin:0;">Python does not have a built-in array type by default. For GCSE purposes, you can think of a Python <strong>list</strong> as Python's way of implementing an array. The key exam point is understanding the <strong>conceptual difference</strong>: arrays are fixed-size, same-type structures; lists are flexible.</p>
+  </div>
+
+  <!-- Q4 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to add the value <code style="font-family:'Courier New',monospace;">50</code> to the <strong>end</strong> of a list called <code style="font-family:'Courier New',monospace;">numbers</code>. Which method should go in the gap?</div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">numbers</span><span style="color:#89dceb;">.</span><span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#cdd6f4;">(</span><span style="color:#b5cea8;">50</span><span style="color:#cdd6f4;">)</span></code>
+    </div>
+
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct method:</div>
+
+    <input type="radio" id="q4_a" name="q4">
+    <input type="radio" id="q4_b" name="q4">
+    <input type="radio" id="q4_c" name="q4">
+    <input type="radio" id="q4_d" name="q4">
+    <div class="qbox4">
+      <label for="q4_a" class="word-chip">.insert()</label>
+      <label for="q4_b" class="word-chip">.add()</label>
+      <label for="q4_c" class="word-chip">.append()</label>
+      <label for="q4_d" class="word-chip">.push()</label>
+
+      <div class="fb fb-ok fb4-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">.append()</code> adds an item to the <strong>end</strong> of the list. It is the most commonly used method for growing a list.
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">numbers</span><span style="color:#89dceb;">.</span><span style="color:#89b4fa;">append</span><span style="color:#cdd6f4;">(</span><span style="color:#b5cea8;">50</span><span style="color:#cdd6f4;">)  </span><span style="color:#6c7086;"># adds 50 to the end</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb4-bad">&#10007; <code style="font-family:'Courier New',monospace;">.insert()</code> takes <em>two</em> arguments — the index position and the value — for example <code style="font-family:'Courier New',monospace;">numbers.insert(0, 50)</code>. To add to the end simply use <code style="font-family:'Courier New',monospace;">.append()</code>.</div>
+      <div class="fb fb-bad fb4-bad2">&#10007; <code style="font-family:'Courier New',monospace;">.add()</code> is not a valid Python list method. You might be thinking of sets, which use <code style="font-family:'Courier New',monospace;">.add()</code>. For lists, use <code style="font-family:'Courier New',monospace;">.append()</code>.</div>
+      <div class="fb fb-bad fb4-bad3">&#10007; <code style="font-family:'Courier New',monospace;">.push()</code> is not a Python list method — you may have seen it in JavaScript. In Python, use <code style="font-family:'Courier New',monospace;">.append()</code> to add items to the end of a list.</div>
+    </div>
+  </div>
+
+  <!-- Q5 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which statement best describes a key difference between a <strong>list</strong> and an <strong>array</strong>?</div>
+
+    <input type="radio" id="q5_a" name="q5">
+    <input type="radio" id="q5_b" name="q5">
+    <input type="radio" id="q5_c" name="q5">
+    <input type="radio" id="q5_d" name="q5">
+    <div class="qbox5">
+      <label for="q5_a" class="opt">A list can store items of different data types and can change size; an array is fixed in size and typically stores items of the same data type</label>
+      <label for="q5_b" class="opt">A list can only store numbers; an array can store any data type</label>
+      <label for="q5_c" class="opt">A list uses curly braces; an array uses square brackets</label>
+      <label for="q5_d" class="opt">Arrays are only used in Python; lists are used in all programming languages</label>
+
+      <div class="fb fb-ok fb5-ok">&#10003; Correct! This is the key distinction: lists are <strong>dynamic</strong> (size can change) and can hold <strong>mixed types</strong>. Arrays are <strong>fixed-size</strong> and store items of the <strong>same type</strong>, which makes them more memory-efficient for large datasets.</div>
+      <div class="fb fb-bad fb5-bad">&#10007; Python lists can store <em>any</em> data type — including strings, floats, and even other lists. They are not limited to numbers.</div>
+      <div class="fb fb-bad fb5-bad2">&#10007; Python lists use square brackets <code style="font-family:'Courier New',monospace;">[ ]</code>, not curly braces (those are for dictionaries and sets). Both lists and arrays are accessed with <code style="font-family:'Courier New',monospace;">[ ]</code> notation.</div>
+      <div class="fb fb-bad fb5-bad3">&#10007; It is actually the opposite — arrays are a general concept found in <em>most</em> programming languages (Java, C, C# etc.). Python is unusual in that it does not have a built-in array type, using lists instead.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 4 — THE len() FUNCTION
+═══════════════════════════════════════════════════ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The <code style="font-family:'Courier New',monospace;font-size:16pt;">len()</code> Function</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~18 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;"><code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;font-weight:700;">len()</code> is a <strong>built-in Python function</strong> that returns the <strong>number of items</strong> in a list (or any other sequence). You simply pass your list into the brackets.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">It is one of the most useful functions in Python — you will use it constantly, especially when writing loops that need to go through every item in a list.</p>
+  </div>
+
+  <!-- len() basic examples -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Using len() — basic examples</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">fruits</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"apple"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"banana"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"cherry"</span><span style="color:#fab387;">]</span>
+
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(fruits))</span>     <span style="color:#6c7086;"># 3</span>
+
+<span style="color:#cdd6f4;">empty_list</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[]</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(empty_list))</span>   <span style="color:#6c7086;"># 0</span>
+
+<span style="color:#cdd6f4;">mixed</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">1</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"hello"</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">3.14</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">True</span><span style="color:#fab387;">]</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(mixed))</span>       <span style="color:#6c7086;"># 4</span></code>
+    </div>
+  </div>
+
+  <!-- len() with loops -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Using len() with a for loop — a very common pattern</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Python Code</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;height:100%;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">names</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"Ali"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Ben"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Cara"</span><span style="color:#fab387;">]</span>
+
+<span style="color:#cba6f7;">for</span> <span style="color:#cdd6f4;">i</span> <span style="color:#cba6f7;">in</span> <span style="color:#89b4fa;">range</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(names)):</span>
+    <span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(names[i])</span></code>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Output</div>
+        <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:16px 20px;height:calc(100% - 36px);">
+          <p style="font-family:'Courier New',monospace;font-size:13pt;color:#333;margin:0;line-height:1.8;">Ali<br>Ben<br>Cara</p>
+        </div>
+      </div>
+    </div>
+    <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;margin-top:14px;">
+      <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#0d47a1;line-height:1.6;margin:0;"><strong>Why use <code style="font-family:'Courier New',monospace;">range(len(names))</code>?</strong> It generates the numbers 0, 1, 2 — the valid index positions. So <code style="font-family:'Courier New',monospace;">names[i]</code> accesses each item in turn.</p>
+    </div>
+  </div>
+
+  <!-- len() to find last index -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Using len() to find the last index</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Because indexing starts at 0, the last valid index is always <strong>len(list) − 1</strong>:</p>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">scores</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">88</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">74</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">95</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">62</span><span style="color:#fab387;">]</span>
+
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(scores))</span>              <span style="color:#6c7086;"># 4  (there are 4 items)</span>
+
+<span style="color:#cdd6f4;">last_index</span> <span style="color:#89dceb;">=</span> <span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(scores) </span><span style="color:#89dceb;">-</span><span style="color:#b5cea8;"> 1</span>  <span style="color:#6c7086;"># 3</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(scores[last_index])</span>       <span style="color:#6c7086;"># 62  (the last item)</span>
+
+<span style="color:#6c7086;"># Shortcut using negative indexing:</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(scores[</span><span style="color:#C62828;">-1</span><span style="color:#cdd6f4;">])</span>              <span style="color:#6c7086;"># 62  (same result)</span></code>
+    </div>
+  </div>
+
+  <!-- Q6 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to access the <strong>last item</strong> in a list without knowing how long it is. Which expression correctly fills the gap?</div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">data</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">5</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">10</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">15</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">20</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">25</span><span style="color:#fab387;">]</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(data[</span><span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#cdd6f4;">])</span>
+
+<span style="color:#6c7086;"># Should print: 25</span></code>
+    </div>
+
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct expression for the index:</div>
+
+    <input type="radio" id="q6_a" name="q6">
+    <input type="radio" id="q6_b" name="q6">
+    <input type="radio" id="q6_c" name="q6">
+    <input type="radio" id="q6_d" name="q6">
+    <div class="qbox6">
+      <label for="q6_a" class="word-chip">len(data)</label>
+      <label for="q6_b" class="word-chip">len(data) + 1</label>
+      <label for="q6_c" class="word-chip">len(data) - 2</label>
+      <label for="q6_d" class="word-chip">len(data) - 1</label>
+
+      <div class="fb fb-ok fb6-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">len(data)</code> is 5, so <code style="font-family:'Courier New',monospace;">len(data) - 1</code> is 4 — which is the index of the last item. Always subtract 1 because indexing starts at 0.
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(data[</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(data) </span><span style="color:#89dceb;">-</span><span style="color:#b5cea8;"> 1</span><span style="color:#cdd6f4;">])</span>  <span style="color:#6c7086;"># 25</span>
+<span style="color:#6c7086;"># Or equivalently:</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(data[</span><span style="color:#C62828;">-1</span><span style="color:#cdd6f4;">])</span>           <span style="color:#6c7086;"># 25</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb6-bad">&#10007; <code style="font-family:'Courier New',monospace;">len(data)</code> alone equals 5 — but index 5 does not exist in a 5-item list (valid indices are 0–4). This would cause an <code style="font-family:'Courier New',monospace;">IndexError</code>. You need to subtract 1.</div>
+      <div class="fb fb-bad fb6-bad2">&#10007; <code style="font-family:'Courier New',monospace;">len(data) + 1</code> equals 6 — even further out of range! The last valid index is <code style="font-family:'Courier New',monospace;">len(data) - 1</code>.</div>
+      <div class="fb fb-bad fb6-bad3">&#10007; <code style="font-family:'Courier New',monospace;">len(data) - 2</code> equals 3, which gives <code style="font-family:'Courier New',monospace;">data[3]</code> = 20 — that is the <em>second to last</em> item, not the last. Subtract 1 to reach the final item.</div>
+    </div>
+  </div>
+
+  <!-- Q7 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What will the following code print?</div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">letters</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"a"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"b"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"c"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"d"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"e"</span><span style="color:#fab387;">]</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(letters))</span></code>
+    </div>
+
+    <input type="radio" id="q7_a" name="q7">
+    <input type="radio" id="q7_b" name="q7">
+    <input type="radio" id="q7_c" name="q7">
+    <input type="radio" id="q7_d" name="q7">
+    <div class="qbox7">
+      <label for="q7_a" class="opt">4 — because the last index is 4</label>
+      <label for="q7_b" class="opt">0 — because indexing starts at 0</label>
+      <label for="q7_c" class="opt">5 — because there are 5 items in the list</label>
+      <label for="q7_d" class="opt">["a", "b", "c", "d", "e"] — it prints the list itself</label>
+
+      <div class="fb fb-ok fb7-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">len()</code> counts the <strong>number of items</strong> — there are 5 letters, so it returns 5. This is different from the <em>last index</em> (which would be 4). <code style="font-family:'Courier New',monospace;">len()</code> always gives a count, not an index.</div>
+      <div class="fb fb-bad fb7-bad">&#10007; 4 is the <em>last index</em> of this list, but <code style="font-family:'Courier New',monospace;">len()</code> returns the <em>count</em> of items — how many there are in total — which is 5. The last index is always <code style="font-family:'Courier New',monospace;">len() - 1</code>.</div>
+      <div class="fb fb-bad fb7-bad2">&#10007; <code style="font-family:'Courier New',monospace;">len()</code> counts all the items in the list — it does not return 0. Zero is the index of the <em>first</em> item, not the length.</div>
+      <div class="fb fb-bad fb7-bad3">&#10007; <code style="font-family:'Courier New',monospace;">print(letters)</code> would print the whole list. But <code style="font-family:'Courier New',monospace;">len(letters)</code> returns an <em>integer</em> — the number of items — so <code style="font-family:'Courier New',monospace;">print(len(letters))</code> prints <code style="font-family:'Courier New',monospace;">5</code>.</div>
+    </div>
+  </div>
+
+  <!-- Q8 FITG — final challenge -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap &nbsp;&#11088; Challenge</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">The code below should print every item in the list using a <code style="font-family:'Courier New',monospace;">for</code> loop. What should replace the gap so the loop runs the correct number of times?</div>
+
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cdd6f4;">planets</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#a6e3a1;">"Mercury"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Venus"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Earth"</span><span style="color:#cdd6f4;">, </span><span style="color:#a6e3a1;">"Mars"</span><span style="color:#fab387;">]</span>
+
+<span style="color:#cba6f7;">for</span> <span style="color:#cdd6f4;">i</span> <span style="color:#cba6f7;">in</span> <span style="color:#89b4fa;">range</span><span style="color:#cdd6f4;">(</span><span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#cdd6f4;">):</span>
+    <span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(planets[i])</span></code>
+    </div>
+
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct expression for the <code style="font-family:'Courier New',monospace;">range()</code> argument:</div>
+
+    <input type="radio" id="q8_a" name="q8">
+    <input type="radio" id="q8_b" name="q8">
+    <input type="radio" id="q8_c" name="q8">
+    <input type="radio" id="q8_d" name="q8">
+    <div class="qbox8">
+      <label for="q8_a" class="word-chip">len(planets) - 1</label>
+      <label for="q8_b" class="word-chip">len(planets)</label>
+      <label for="q8_c" class="word-chip">len(planets) + 1</label>
+      <label for="q8_d" class="word-chip">4</label>
+
+      <div class="fb fb-ok fb8-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">range(len(planets))</code> generates <code style="font-family:'Courier New',monospace;">range(4)</code> → 0, 1, 2, 3 — which are all the valid index positions. The loop runs 4 times and prints every planet.
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">for</span> <span style="color:#cdd6f4;">i</span> <span style="color:#cba6f7;">in</span> <span style="color:#89b4fa;">range</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(planets)):</span>
+    <span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(planets[i])</span>
+<span style="color:#6c7086;"># Mercury  Venus  Earth  Mars</span></code>
+          </div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb8-bad">&#10007; <code style="font-family:'Courier New',monospace;">range(len(planets) - 1)</code> = <code style="font-family:'Courier New',monospace;">range(3)</code> → only 0, 1, 2. This skips the last item ("Mars"). You need the full <code style="font-family:'Courier New',monospace;">range(len(planets))</code> to include all four items.</div>
+      <div class="fb fb-bad fb8-bad2">&#10007; <code style="font-family:'Courier New',monospace;">range(len(planets) + 1)</code> = <code style="font-family:'Courier New',monospace;">range(5)</code> → 0, 1, 2, 3, 4. When <code style="font-family:'Courier New',monospace;">i</code> reaches 4, <code style="font-family:'Courier New',monospace;">planets[4]</code> does not exist and you would get an <code style="font-family:'Courier New',monospace;">IndexError</code>.</div>
+      <div class="fb fb-bad fb8-bad3">&#10007; Hard-coding <code style="font-family:'Courier New',monospace;">4</code> works for this specific list, but it is bad practice — if the list ever changes size, the loop would break. Using <code style="font-family:'Courier New',monospace;">len(planets)</code> always adapts to the actual length of the list.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SUMMARY
+═══════════════════════════════════════════════════ -->
+<div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Summary</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Great work — you have completed the pre-learning for this topic! Here is a quick reminder of everything you have covered:</p>
+  </div>
+
+  <!-- Key terms grid -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px;">
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">List</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">An ordered, mutable collection of items stored in a single variable using <code style="font-family:'Courier New',monospace;">[ ]</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Index</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">The position number of an item in a list. Always starts at <strong>0</strong>. Used as <code style="font-family:'Courier New',monospace;">list[0]</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Zero-based indexing</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">The first item is at index 0, second at index 1, and so on. Last index = <code style="font-family:'Courier New',monospace;">len() - 1</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Negative index</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;"><code style="font-family:'Courier New',monospace;">-1</code> = last item, <code style="font-family:'Courier New',monospace;">-2</code> = second to last. Counts backwards from the end</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Array</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">A fixed-size data structure where all items share the same data type. Python uses lists to implement this concept</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">len()</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Built-in function returning the number of items in a list. Use with <code style="font-family:'Courier New',monospace;">range()</code> to loop through a list by index</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">.append()</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Adds an item to the <strong>end</strong> of a list. Example: <code style="font-family:'Courier New',monospace;">my_list.append(99)</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;">
+      <div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">range(len(list))</div>
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">A very common pattern to loop through every item in a list using its index positions</div>
+    </div>
+  </div>
+
+  <!-- In your lesson -->
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">In your lesson you will...</div>
+    <ul style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.8;padding-left:1.4em;margin:0;">
+      <li>Create lists and access items using positive and negative indices</li>
+      <li>Write programs that use <code style="font-family:'Courier New',monospace;">len()</code> to process lists of any length</li>
+      <li>Loop through lists using <code style="font-family:'Courier New',monospace;">range(len())</code> and the <code style="font-family:'Courier New',monospace;">for</code> loop</li>
+      <li>Modify lists using <code style="font-family:'Courier New',monospace;">.append()</code>, <code style="font-family:'Courier New',monospace;">.insert()</code>, and <code style="font-family:'Courier New',monospace;">.remove()</code></li>
+      <li>Understand the conceptual difference between lists and arrays for exam questions</li>
+    </ul>
+  </div>
+
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Well done for completing the pre-learning! Come to your lesson ready to talk about what you found most interesting or most confusing — and think about where you might use a list in a real program.</p>
+  </div>
+</div>
+
+  </div>
+</div>
+</body>
+</html>
